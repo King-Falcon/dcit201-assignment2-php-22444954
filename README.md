@@ -73,6 +73,9 @@ The $studentId property is declared as public readonly because the student ID ne
 Why $scores Is Private
 The $scores property is declared as private to protect students' academic scores from direct access or modification outside the class. Scores can only be added through the addScore() method, which validates the course code, checks that the score is between 0 and 100, and prevents duplicate courses.
 
+## AI Use
+I used AI to create a skeleton of the README for use through the assignment. I also got some errors and after countless research, AI was used to make it right.
+
 ## Question 2: Inheritance
 
 ### How to run
@@ -83,17 +86,53 @@ php index.php
 
 ### Output
 ```
-<paste output>
+
+Campus Shop Products
+
+Product Summaries
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expiry Date: 2026-01-10
+Milo 500g (FD-002) - GHS 45.00 | Expiry Date: 2027-12-31
+HP Wireless Mouse (EL-001) - GHS 150.00 | Warranty: 12 months
+Samsung Galaxy A55 (SP-001) - GHS 3500.00 | Warranty: 24 months | Storage: 256GB
+
+Food Expiry Checks
+Jasmine Rice expired: bool(true)
+
+Milo expired: bool(false)
+
+Applying Phone Discount
+After 10% discount:
+Samsung Galaxy A55 (SP-001) - GHS 3150.00 | Warranty: 24 months | Storage: 256GB
+
+Inheritance Checks
+Is SmartPhone an ElectronicItem? bool(true)
+
+Is SmartPhone a Product? bool(true)
+
+Immediate parent class of SmartPhone: ElectronicItem
+Immediate parent class of ElectronicItem: Product
 ```
 
 ### In your README
 <why SmartPhone can use $this->name but not $this->sku>
 
+The $name property is declared as protected in the Product class. This means it can be accessed inside the Product class and its subclasses, including ElectronicItem and SmartPhone.
+
+However, $sku is declared as private. Private properties can only be accessed directly within the class where they are declared. Therefore, SmartPhone cannot directly access $this->sku.
+
 Error when overriding getSku():
 ```
-<paste error>
+Fatal error: Cannot override final method Product::getSku() in C:\Users\paboansi\Desktop\dcit201-assignment2\q2-inheritance\FoodItem.php on line 34
+Stack trace:
+#0 {main}
 ```
 <explain the error>
+The error occurred because the getSku() method was declared as final in the Product class.
+The final keyword prevents child classes from overriding a method inherited from a parent class.
+Therefore, FoodItem cannot provide its own implementation of getSku(). This ensures that all subclasses use the original method defined in product
+
+## AI use
+I used AI to refine my code as I was getting errors when comipiling to see if it will run. Some of them where syntax errors of which AI helped made it clear what is and what is not supposed to be there
 
 ## Question 3: Polymorphism
 
