@@ -144,11 +144,39 @@ php index.php
 
 ### Output
 ```
-<paste output>
+Checkout Payment Methods
+Payment: MTN Mobile Money (0241234567) | Amount: GHS 200.00 | Fee: GHS 2.00 | Total: GHS 202.00
+Payment: Card ending in 5678 | Amount: GHS 200.00 | Fee: GHS 5.00 | Total: GHS 205.00
+Payment: Cash | Amount: GHS 200.00 | Fee: GHS 0.00 | Total: GHS 200.00
+Payment: Bank Transfer (GCB Bank) | Amount: GHS 200.00 | Fee: GHS 3.50 | Total: GHS 203.50
+
+Total Fees: GHS 10.50
+
+Testing Invalid Mobile Money Number
+Error: Phone number must be 10 digits starting with 0.
 ```
 
 ### In your README
 <how checkout() gives different results, and what adding a gift voucher would need>
+# Polymorphism – Checkout Payment Methods
+
+### 1. How checkout() Demonstrates Polymorphism
+
+The `checkout()` function demonstrates polymorphism because it can accept different payment objects through the same `PaymentMethod` interface.
+Although MobileMoney, CardPayment, CashPayment and BankTransfer are different classes, they all implement the same methods: `getName()` and `getFee()`.
+When checkout() calls these methods, each object provides its own implementation. For example, MobileMoney calculates a 1% fee, CardPayment calculates a 2.5% fee, CashPayment charges nothing, and BankTransfer charges a fixed GHS 3.50.
+Therefore, the same checkout() function produces different results depending on the payment object passed to it, without changing its code.
+
+### 2. Adding a New Payment Type (Gift Voucher)
+
+To support a new payment type such as a gift voucher, I would create a new `GiftVoucher` class that implements the `PaymentMethod` interface.
+The new class would provide its own implementations of `getName()` and `getFee()`.
+I would only need to add a new GiftVoucher object to the payments array.
+I would not need to modify the existing `checkout()` function or the other payment classes.
+This demonstrates the flexibility and extensibility of polymorphism.
+
+### AI use
+I used AI to refine some of the codes and learn why some of them failed to cpmpile. I used it to check errors and help understand the work
 
 ## Question 4: Abstraction
 
