@@ -188,11 +188,54 @@ php index.php
 
 ### Output
 ```
-<paste output>
+CSV Report
+Student ID,Name,DCIT 201,MATH 121
+12345678,Simora Boakye,85,78
+23456789,Bernard Maunger,90,82
+34567890,Bismark Owusu,75,68
+Total records: 3
+Generated on 2026-12-29
+
+Markdown Report
+# Student Lab Scores
+
+| Student ID | Name | DCIT 201 | MATH 121 |
+| --- | --- | --- | --- |
+| 12345678 | Simora Boakye | 85 | 78 |
+| 23456789 | Bernard Maunger | 90 | 82 |
+| 34567890 | Bismark Owusu | 75 | 68 |
+
+Total records: 3
+Generated on 2026-12-29
+
+Saving Reports
+CSV saved to: output/student_scores.csv
+Markdown saved to: output/student_scores.md
+
+Testing Abstract Class
+Error: Cannot instantiate abstract class ReportExporter
 ```
 
 ### In your README
 <why export() is final but formatHeader() and formatRow() are abstract; roles of the interface, abstract class and trait>
 
+# Abstraction – Report Exporters
+
+### 1. Why export() Is Final While formatHeader() and formatRow() Are Abstract
+
+The `export()` method is declared as final to ensure that all report exporters follow the same exporting process. This process involves generating the header, processing each row and adding the footer. Making it final prevents subclasses from changing this process.
+
+On the other hand, `formatHeader()` and `formatRow()` are declared as abstract because different exporters need different formatting methods. For example, CsvExporter separates values using commas, while MarkdownExporter uses pipes and hyphens to create a Markdown table.
+
+Therefore, the abstract methods allow each subclass to provide its own formatting, while the final export() method maintains a consistent exporting procedure.
+
+### 2. Difference Between the Interface, Abstract Class and Trait
+
+The interface defines the methods that every exporter must implement. It ensures that all exporters have an export() method and a getFileExtension() method.
+
+The abstract class provides shared properties and functionality for the different exporters. It contains the title, date, timestamp functionality, footer formatting and the common export process. It also declares abstract methods that subclasses must implement.
+
+The trait provides reusable timestamp functionality through the stamp() method. It allows the same functionality to be used in different classes without requiring inheritance.
+
 ## AI use
-<which AI tool you used and how>
+I used claude to help make some ammends with the index.php since i had a  difficult time there. I got some few errors used claude to fix them. Some of which are syntax erros and others just things that are not supposed to be added at all
